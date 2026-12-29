@@ -1519,6 +1519,14 @@ function Thaliz.ScanRaid()
 		return;
 	end;
 
+	-- Arenas/battlegrounds: no out-of-combat ressing, and unit names there are
+	-- secret values that throw when compared (spammed errors every scan).
+	local _, instanceType = IsInInstance();
+	if instanceType == "arena" or instanceType == "pvp" then
+		Thaliz.HideResurrectionButton();
+		return;
+	end
+
 	local groupsize = Thaliz.API.GetNumGroupMembers();
 	if groupsize == 0 then
 		Thaliz.HideResurrectionButton();
@@ -1596,7 +1604,11 @@ function Thaliz.ScanRaid()
 		then
 			classinfo = Thaliz.GetClassInfo(Thaliz.lib:GetUnitClass(unitid));
 			targetprio = classinfo["Priority"];
-			if Thaliz.lib:GetFullName("playertarget") == playername then
+			local targetName = Thaliz.lib:GetFullName("playertarget");
+			if issecretvalue and (issecretvalue(targetName) or issecretvalue(playername)) then
+				targetName = nil;
+			end
+			if targetName and targetName == playername then
 				targetprio = PriorityToCurrentTarget;
 			end
 
