@@ -18,6 +18,7 @@ local PROFESSION_ID_MAP = {
     [356] = { name = "Fishing",        isSecondary = true },
 }
 
+local hasSecretValueAPI = (type(issecretvalue) == "function")
 
 -- 1. CreateFrame requires BackdropTemplate in Forever if using :SetBackdrop()
 function API.CreateFrame(frameType, frameName, parentFrame, inheritsFrame, id)
@@ -531,9 +532,22 @@ function API.IsInRaid()
 end;
 
 -- Returns isCompleted = C_QuestLog.IsQuestFlaggedCompleted(questID)
-function API.IsQuestFlaggedCompleted(questID)
-    return C_QuestLog.IsQuestFlaggedCompleted(questID)
-end;
+function API.IsSpellInRange(buffName, unitid)
+    if not buffName or not unitid then
+        return false
+    end
+
+    local ok, inRange = pcall(C_Spell.IsSpellInRange, buffName, unitid)
+    if not ok or inRange == nil then
+        return false
+    end
+
+    if hasSecretValueAPI and issecretvalue(inRange) then
+        return false
+    end
+
+    return inRange == true
+end   
 
 -- Returns resting = IsResting()
 function API.IsResting()
@@ -657,8 +671,27 @@ function API.UnitLevel(unit)
     return UnitLevel(unit);
 end;
 
-function API.UnitName(unitId)
-    return UnitName(unitId)
+function API.UnitName(unitid)
+    if not unitid then
+        return nil, nil
+    end
+
+    local ok, name, realm = pcall(UnitName, unitid)
+    if not ok or not name then
+        return nil, nil
+    end
+
+    -- Discard values flagged as secret by the modern engine to prevent downstream taint errors
+    if hasSecretValueAPI then
+        if issecretvalue(name) then
+            return nil, nil
+        end
+        if realm and issecretvalue(realm) then
+            realm = nil
+        end
+    end
+
+    return name, realm
 end;
 
 function API.UnitRace(unitid)

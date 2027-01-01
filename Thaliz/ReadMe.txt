@@ -1,4 +1,4 @@
-﻿
+
 Author:			Mimma
 Create Date:	05/10/2015 17:50:57
 
@@ -98,6 +98,7 @@ RIP Thaliz.
 Thaliz Versions
 ---------------
 Version 3.6.2
+* Possibly fixed LUA error in secret strings (Forever/retail specific bug)
 * Fixed dialogs throwing a LUA error when attempt to open in combat.
 
 

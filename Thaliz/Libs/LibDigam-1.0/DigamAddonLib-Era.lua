@@ -340,8 +340,11 @@ function API.UnitLevel(unit)
     return UnitLevel(unit);
 end;
 
-function API.UnitName(unitId)
-    return UnitName(unitId);
+function API.UnitName(unitid)
+    if not unitid then
+        return nil, nil
+    end
+    return UnitName(unitid)
 end;
 
 function API.UnitRace(unitid)
