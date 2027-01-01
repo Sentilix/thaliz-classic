@@ -202,6 +202,9 @@ Thaliz.ClassMatrix = {
 	},
 }
 
+if Thaliz.lib.ForeverEngine then
+    Thaliz.ClassMatrix["DRUID"]["spellid"] = 437138
+end
 
 --	Table: { Name, Sample, Pattern }
 --	At runtime Sample ("%") is replaced with UnitName('Player').

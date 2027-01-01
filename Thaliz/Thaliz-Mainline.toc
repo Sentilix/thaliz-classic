@@ -2,7 +2,7 @@
 ## Notes: Smart addon to handle ressing party / raid members
 ## Version: 3.6.2
 ## Author: Mimma @ <EU-Pyrewood Village>
-## Interface: 120100
+## Interface: 120100, 121005, 121007, 120200
 ## IconTexture: Interface\Icons\Spell_holy_resurrection
 ## SavedVariables: Thaliz_Options
 ## X-Curse-Project-ID: 346116
